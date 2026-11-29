@@ -2,10 +2,7 @@
 // @ts-nocheck
 // eslint-disable-next-line no-unused-vars
 import dotenv from 'dotenv';
-import { 
-	EMAIL_USER, 
-	EMAIL_PASS
- } from '$env/static/private';
+// Reads EMAIL_USER / EMAIL_PASS from runtime environment variables.
 // import { EMAIL_USER } from '$env/static/public';
 import { json } from '@sveltejs/kit';
 import nodemailer from 'nodemailer';

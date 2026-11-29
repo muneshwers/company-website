@@ -1,0 +1,9 @@
+node_modules
+build
+.svelte-kit
+.netlify
+.git
+.env
+.env.*
+serviceAccountKey.json
+.DS_Store
