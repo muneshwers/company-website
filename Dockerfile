@@ -1,5 +1,7 @@
 # ---- Build stage ----
-FROM node:22-slim AS build
+# Node 24 ships npm 11, matching the npm that writes package-lock.json locally.
+# (npm 10 rejects this lockfile in `npm ci` over an optional peer dependency.)
+FROM node:24-slim AS build
 WORKDIR /app
 
 # git is needed for the GitHub-hosted svelte-carousel dependency
@@ -13,7 +15,7 @@ COPY . .
 RUN npm run build && npm prune --omit=dev
 
 # ---- Runtime stage ----
-FROM node:22-slim
+FROM node:24-slim
 WORKDIR /app
 ENV NODE_ENV=production
 
